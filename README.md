@@ -86,6 +86,8 @@ These plugins will have access to the following variables to gather information 
 
 See the [official documentation for include](https://www.php.net/manual/en/function.include.php) (especially example #2) for further details.
 
+Any `echo` statements will be passed through for logging purposes.
+
 ## License
 
 Copyright 2024 by carrvo
