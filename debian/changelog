@@ -1,4 +1,4 @@
-svnmentions-hook (3.0.0) UNRELEASED; urgency=medium
+svnmentions-hook (3.0.0) unstable; urgency=medium
 
   * Plugin Architectures for Mime Type and Authentication
 
