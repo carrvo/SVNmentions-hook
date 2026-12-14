@@ -50,7 +50,8 @@ function stripReference(&$element, $key, $walk_arg)
         $build_uri .= dirname($walk_arg['uri']['path'], 1) . '/' . $path;
     } else {
         // invalid
-        return '';
+        $element = '';
+        return;
     }
     if (isset($uri['query'])) {
         $build_uri .= '?' . $uri['query'];
