@@ -64,7 +64,7 @@ function stripReference(&$element, $key, $walk_arg)
 
 function getDestinations(string $mime_path, string $source_content, string $source_uri): array
 {
-    echo "[SVNmentions-hook:info] plugin $mime_path for $source_uri"; // to be logged
+    echo "[SVNmentions-hook:info] plugin $mime_path for $source_uri\n"; // to be logged
     // see https://www.php.net/manual/en/function.include.php
     // especially example 5
     $destinations = include "$mime_path";
@@ -154,19 +154,19 @@ function execAuthCurl(CurlHandle $curl, $url)
     }
 
     if (file_exists($auth_plugin) === true && is_dir($auth_plugin) === false) {
-        echo "[SVNmentions-hook:info] Using authentication plugin $auth_plugin"; // to be logged
+        echo "[SVNmentions-hook:info] Using authentication plugin $auth_plugin\n"; // to be logged
         include $auth_plugin;
         $body = curl_exec($curl);
     }
     else { // fallback to default
         $auth_plugin = "/usr/share/SVNmentions-hook/auth/default.php";
         if (file_exists($auth_plugin) === true && is_dir($auth_plugin) === false) {
-            echo "[SVNmentions-hook:info] Using authentication plugin $auth_plugin"; // to be logged
+            echo "[SVNmentions-hook:info] Using authentication plugin $auth_plugin\n"; // to be logged
             include $auth_plugin;
             $body = curl_exec($curl);
         }
         else {
-            echo "[SVNmentions-hook:info] Unable to load an authentication plugin for type $auth_type"; // to be logged
+            echo "[SVNmentions-hook:info] Unable to load an authentication plugin for type $auth_type\n"; // to be logged
         }
     }
     return $body;
